@@ -1,9 +1,9 @@
 # Scientific verification
 
 All expectations below are pinned by native `mncs test` suites
-(`scripts/run_tests.py`, 49 declarations, 7/7 suites PASS) and
+(`mncs test`, 49 declarations, 7/7 suites PASS) and
 cross-checked by the independent exact-rational oracle
-(`tools/oracle_bar1d.py`, 22/22 checks, `Fraction`-based, zero shared
+(`mncs-reference-studies/experimental/native-oracles/mncs-fem/tools/oracle_bar1d.py`, 20/20 checks, `Fraction`-based, zero shared
 code with the MNCS implementation). Dyadic cases assert exact `==`;
 `approx` appears only where IEEE rounding genuinely occurs.
 

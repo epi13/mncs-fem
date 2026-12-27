@@ -6,7 +6,31 @@
 Machine-native finite element analysis for MNCS: nodes, DOFs, mesh topology, elements, shape functions, assembly, constraints, and FEM result structures, expressed natively in mncs-language.
 
 ```bash
-python3 scripts/run_tests.py
+../mncs-language/target/release/mncs test tests/native/assembly1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/assembly1d.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/bar1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/bar1d.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/constraints1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/constraints1d.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/mesh1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/mesh1d.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/model1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/model1d.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/shape1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/shape1d.json --format json
+```
+
+```bash
+../mncs-language/target/release/mncs test tests/native/solveref1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/solveref1d.json --format json
 ```
 
 Declared capabilities (declarations do not establish execution health):
@@ -63,10 +87,10 @@ solve (explicit reference boundary):
 ## Verification
 
 49 native `mncs test` declarations across 7 suites
-(`scripts/run_tests.py`), every value exact `==` on dyadic inputs with
+(`mncs test`), every value exact `==` on dyadic inputs with
 explicit `approx` only where rounding genuinely occurs (L = 3,
 interior xi = 0.3). Independent exact-rational oracle:
-`tools/oracle_bar1d.py` (22 checks, Fraction-based, no shared code).
+`mncs-reference-studies/experimental/native-oracles/mncs-fem/tools/oracle_bar1d.py` (20 checks, Fraction-based, no shared code).
 See `docs/VERIFICATION.md` and `evidence/fem-capabilities.json`.
 
 ## Solver boundary (read carefully)
@@ -81,7 +105,7 @@ MNCS-native end-to-end until F-001 (generic f64 solver) lands in Math.
    path must mirror the module segments).
 2. Validate all inputs into data outcomes (no traps for bad models).
 3. Reuse `mesh1d` identity/connectivity and `assembly1d` scatter.
-4. Add a native suite under `tests/native/` + runner entry, with
+4. Add a native suite under `tests/native/` and register it in `.mncs/project.json`, with
    known-answer, symmetry, rigid-body, and degenerate cases plus an
    oracle cross-check.
 
@@ -89,11 +113,13 @@ MNCS-native end-to-end until F-001 (generic f64 solver) lands in Math.
 
 - `src/fem/` — the library (`.mncs` only, no host semantics)
 - `tests/native/` — in-language contracts via `mncs test`
-- `scripts/run_tests.py` — canonical runner with revision-bound JSON evidence
-- `tools/oracle_bar1d.py` — independent exact-arithmetic oracle
 - `docs/ARCHITECTURE.md` — layers and milestones (standing plan)
 - `docs/FEM_MODEL.md` — ownership boundary and canonical model
 - `docs/VERIFICATION.md` — analytic/reference evidence
 - `docs/LANGUAGE_PRESSURES.md` — pressure ledger with reproducers
 - `docs/rfcs/0001-foundation.md` — foundation principles
 - `evidence/fem-capabilities.json` — machine-readable capability record
+
+## Running the suites
+
+Run each command in the project entry above from the repository root. Each suite writes its own JSON result under `target/`. Independent checks in `mncs-reference-studies/experimental/native-oracles/mncs-fem/` run separately.
