@@ -6,31 +6,31 @@
 Machine-native finite element analysis for MNCS: nodes, DOFs, mesh topology, elements, shape functions, assembly, constraints, and FEM result structures, expressed natively in mncs-language.
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/assembly1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/assembly1d.json --format json
+bin/mncs-fem assembly1d --result target/assembly1d.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/bar1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/bar1d.json --format json
+bin/mncs-fem bar1d --result target/bar1d.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/constraints1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/constraints1d.json --format json
+bin/mncs-fem constraints1d --result target/constraints1d.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/mesh1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/mesh1d.json --format json
+bin/mncs-fem mesh1d --result target/mesh1d.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/model1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/model1d.json --format json
+bin/mncs-fem model1d --result target/model1d.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/shape1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/shape1d.json --format json
+bin/mncs-fem shape1d --result target/shape1d.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/solveref1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/solveref1d.json --format json
+bin/mncs-fem solveref1d --result target/solveref1d.json --format json
 ```
 
 Declared capabilities (declarations do not establish execution health):
@@ -121,5 +121,9 @@ MNCS-native end-to-end until F-001 (generic f64 solver) lands in Math.
 - `evidence/fem-capabilities.json` — machine-readable capability record
 
 ## Running the suites
+
+Install `mncs-gen10` on PATH. Place `mncs-numerics`, `mncs-test`, `mncs-stdlib` beside this checkout, including when using a linked worktree. The [CI workflow](.github/workflows/ci.yml) pins the versions.
+
+For text output on Linux, run `bin/mncs-fem assembly1d --format text`. On Windows use `mncs-gen10.exe run-launcher bin/mncs-fem assembly1d --format text`.
 
 Run each command in the project entry above from the repository root. Each suite writes its own JSON result under `target/`. Independent checks in `mncs-reference-studies/experimental/native-oracles/mncs-fem/` run separately.

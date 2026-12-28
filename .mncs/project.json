@@ -1,7 +1,7 @@
 {
   "schema_version": "mncs-family.repository-manifest/v0alpha1",
   "repository": "mncs-fem",
-  "revision": 2,
+  "revision": 3,
   "manifest_location": "in-repository",
   "authority": {"note": "FEM owns finite-element semantics (nodes, DOFs, mesh topology, elements, shape functions, materials interfaces, loads, constraints, assembly, result structures). Scalar/approx discipline consumed from mncs-numerics (native test suites), never duplicated. Generic f64 solving is an open pressure (F-001): marked reference kernels only. 2D+ elements will consume mncs-geometry; the 1D slice does not."},
   "contracts": {
@@ -12,13 +12,13 @@
       {"contract": "mncs-numerics.numeric-primitives", "envelope": {"op": "compatible-minor", "version": "1"}, "required": true, "evidence_refs": ["tests/native/bar1d_tests.mncs", "tests/native/shape1d_tests.mncs"]}
     ],
     "tests": [
-      {"test": "fem-assembly1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/assembly1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/assembly1d.json", "--format", "json"], "timeout_seconds": 300}},
-      {"test": "fem-bar1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/bar1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/bar1d.json", "--format", "json"], "timeout_seconds": 300}},
-      {"test": "fem-constraints1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/constraints1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/constraints1d.json", "--format", "json"], "timeout_seconds": 300}},
-      {"test": "fem-mesh1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/mesh1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/mesh1d.json", "--format", "json"], "timeout_seconds": 300}},
-      {"test": "fem-model1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/model1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/model1d.json", "--format", "json"], "timeout_seconds": 300}},
-      {"test": "fem-shape1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/shape1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/shape1d.json", "--format", "json"], "timeout_seconds": 300}},
-      {"test": "fem-solveref1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/solveref1d_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/solveref1d.json", "--format", "json"], "timeout_seconds": 300}}
+      {"test": "fem-assembly1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "assembly1d", "--result", "target/assembly1d.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "fem-bar1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "bar1d", "--result", "target/bar1d.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "fem-constraints1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "constraints1d", "--result", "target/constraints1d.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "fem-mesh1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "mesh1d", "--result", "target/mesh1d.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "fem-model1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "model1d", "--result", "target/model1d.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "fem-shape1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "shape1d", "--result", "target/shape1d.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "fem-solveref1d", "covers": ["finite-elements"], "obligation": "self", "command": {"argv": ["bin/mncs-fem", "solveref1d", "--result", "target/solveref1d.json", "--format", "json"], "timeout_seconds": 300}}
     ]
   }
 ,

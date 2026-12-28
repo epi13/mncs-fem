@@ -25,17 +25,17 @@
     }
   ],
   "entry": [
-    "../mncs-language/target/release/mncs test tests/native/assembly1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/assembly1d.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/bar1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/bar1d.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/constraints1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/constraints1d.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/mesh1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/mesh1d.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/model1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/model1d.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/shape1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/shape1d.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/solveref1d_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/solveref1d.json --format json"
+    "bin/mncs-fem assembly1d --result target/assembly1d.json --format json",
+    "bin/mncs-fem bar1d --result target/bar1d.json --format json",
+    "bin/mncs-fem constraints1d --result target/constraints1d.json --format json",
+    "bin/mncs-fem mesh1d --result target/mesh1d.json --format json",
+    "bin/mncs-fem model1d --result target/model1d.json --format json",
+    "bin/mncs-fem shape1d --result target/shape1d.json --format json",
+    "bin/mncs-fem solveref1d --result target/solveref1d.json --format json"
   ],
   "purpose": "Machine-native finite element analysis for MNCS: nodes, DOFs, mesh topology, elements, shape functions, assembly, constraints, and FEM result structures, expressed natively in mncs-language.",
   "repository": "mncs-fem",
   "schema_version": "mncs.project-view/1",
-  "source_identity": "sha256:50e184e59df3819bf1c06e4833d416a9b84a4747ead663bbd35b126ea729a9ce",
+  "source_identity": "sha256:2dc795ee3bf27634ff41369c2ecdb65312bf3bbf5220dfa593f1f74e7e5fa931",
   "structure": {}
 }
