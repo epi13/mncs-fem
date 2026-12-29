@@ -51,9 +51,33 @@ jobs:
           path: mncs-test
           sparse-checkout: native
           persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: epi13/mncs-compiler
+          ref: 4c1068cff0252a498b628d65c4c8876ce6d9db39
+          path: compiler
+          sparse-checkout: bootstrap/gen10
+          persist-credentials: false
+      - name: Enable static proofs
+        working-directory: mncs-language
+        shell: bash
+        run: |
+          git apply --cached ../compiler/bootstrap/gen10/static-proofs.patch
+          git checkout-index -f crates/mncs-model/src/obligations.rs crates/mncs-compiler/src/frontend.rs
       - name: Build the pinned Gen-10 bootstrap
         working-directory: mncs-language
         run: cargo build --locked --release -p mncs-cli
+      - name: Check static proof execution and repository obligations
+        shell: bash
+        run: |
+          cli=mncs-language/target/release/mncs
+          if [[ "$RUNNER_OS" == Windows ]]; then cli+=.exe; fi
+          python -I compiler/bootstrap/gen10/check_static_proofs.py "$cli"
+          python -I compiler/bootstrap/gen10/check_proof_joins.py "$cli"
+          "$cli" obligations mncs-fem/src/fem/constraints1d.mncs | jq -e '
+            .obligations | select(length > 0 and all(.[]; .status == "PASS" or .status == "UNKNOWN"))
+            | {proved: map(select(.status == "PASS")) | length, unresolved: map(select(.status == "UNKNOWN")) | length}
+            | select(.proved > 0)'
       - name: Verify every declared FEM suite
         working-directory: mncs-fem
         shell: bash
